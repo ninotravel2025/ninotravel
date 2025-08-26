@@ -1,0 +1,20 @@
+# Dockerfile
+
+# Use a small Node base image
+FROM node:20-alpine
+
+# Create app directory
+WORKDIR /app
+
+# Install dependencies
+COPY package*.json ./
+RUN npm install --production
+
+# Copy the rest of your app code
+COPY . .
+
+# Expose the port your app listens on
+EXPOSE 5000
+
+# Run your app
+CMD ["npm", "start"]
